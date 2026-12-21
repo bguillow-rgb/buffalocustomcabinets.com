@@ -1,0 +1,70 @@
+/* Layout machinery: photo bands, bento, card grid. The hero is
+   components/PageHero.vue. */
+// A container-wide photo strip, same footprint as the hero and gray bands
+.photo-band {
+  margin: 2.5rem 0 $band-margin;
+  img { display: block; width: 100%; height: min(46vh, 480px); object-fit: cover; border-radius: $radius-tile; }
+  @media (max-width: $header-compact-max) {
+    margin: 1.5rem calc(-1 * #{$grid-gutter-width * 0.5}) $band-margin-mobile;
+    img { border-radius: 0; }
+  }
+}
+
+// Three-image bento: one tall on the left, two stacked on the right
+.bento {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: $grid-gutter-width * 0.5;
+  aspect-ratio: 4 / 3.4;
+
+  img { width: 100%; height: 100%; object-fit: cover; border-radius: $radius-tile; }
+  .tall { grid-row: 1 / span 2; }
+}
+// Section eyebrow: small blue uppercase label above a heading
+.upper-tag {
+  @include type('body-reduced');
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--accent);
+  margin: 0 0 0.75rem;
+}
+
+// "What I'm looking for": copy set like the hero lede, with <b> for emphasis,
+// and generous air between the heading and each paragraph
+.looking h2 { margin: 0 0 2rem; }
+.looking p:not(.upper-tag) {
+  @include type('intro');
+  font-weight: 500;
+  color: var(--fg-soft);
+  max-width: 40rem;
+  margin-bottom: 2rem;
+
+  b, strong { color: #fff; font-weight: 600; }
+}
+.looking .cta { margin-top: 1.25rem; }
+
+/* Cards: raised tiles on the page background, no border. */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.card-grid li { margin: 0; }
+.card-grid a {
+  display: block; height: 100%; padding: 1.25rem 1.3rem;
+  background: var(--bg-alt); border: 0; border-radius: $radius-tile;
+  color: var(--fg); text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.card-grid a:hover { background: var(--surface); text-decoration: none; color: var(--fg); }
+.card-grid .card-title { @include type('eyebrow-reduced'); display: block; margin-bottom: 0.4rem; color: #fff; }
+.card-grid .card-sub { @include type('body-reduced'); color: var(--muted); }
+.card-grid.static li {
+  @include type('body-tight');
+  padding: 1.1rem 1.3rem; background: var(--bg-alt); border: 0; border-radius: $radius-tile;
+}
+
+.video-embed { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; background: var(--bg-alt); border-radius: $radius-tile; overflow: hidden; }
+.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* readable measure for direct prose on wide pages; layout blocks stay wide */
+main.wide > p, main.wide > ul:not(.card-grid) { max-width: 50rem; }
+main.wide > h2 + p { margin-top: 0; }

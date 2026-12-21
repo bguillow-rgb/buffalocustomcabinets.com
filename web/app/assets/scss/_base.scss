@@ -1,0 +1,113 @@
+/* Base styles. Type sizes come from _typography.scss; this file is color,
+   chrome and spacing. Annotation helpers at the bottom are for the review
+   phase and go away at launch. */
+:root {
+  --bg: #{$bg};
+  --bg-alt: #{$bg-alt};
+  --bg-nav: #{$bg-nav};
+  --surface: #{$surface};
+  --fg: #{$fg};
+  --fg-soft: #{$fg-soft};
+  --muted: #{$muted};
+  --line: #{$line};
+  --accent: #{$accent};
+  --accent-hover: #{$accent-hover};
+  --button: #{$button};
+  --button-hover: #{$button-hover};
+  --button-active: #{$button-active};
+  --note: #{$note};
+  --note-bg: #{$note-bg};
+  color-scheme: dark;
+}
+html, body { margin: 0; }
+html {
+  overscroll-behavior-y: none;
+  // Anchor targets land below the stuck header (bar plus the part of the gap that stays visible)
+  scroll-padding-top: $header-bar-height-mobile + $header-settle-mobile + 16px;
+  @media (min-width: $md-min) {
+    scroll-padding-top: $header-bar-height + $header-settle + 16px;
+  }
+}
+body {
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent); text-decoration: underline; }
+::selection { background: rgba($accent, 0.4); }
+
+.draft-ribbon {
+  @include type('caption');
+  background: var(--note-bg);
+  color: var(--note);
+  text-align: center;
+  padding: 0.45rem $gutter;
+}
+
+/* Header chrome lives in components/FloatingBar.vue and SiteHeader.vue. */
+
+// main is a flex item in the layout's column flexbox; width: 100% keeps the
+// auto margins from shrinking it to its content.
+main { width: 100%; max-width: $measure; margin: 0 auto; padding: 2.5rem $gutter 4rem; }
+// Wide pages share the contained width (and gutter) of a Bootstrap container
+main.wide { max-width: $contained-max-width; padding-left: $grid-gutter-width * 0.5; padding-right: $grid-gutter-width * 0.5; }
+// Hero pages: the hero is a full-width container, so main drops its box and
+// the page wraps the rest of its content in .page-body instead.
+main.has-hero { max-width: none; margin: 0; padding: 0 0 4rem; }
+.page-body { max-width: $contained-max-width; margin: 0 auto; padding: 0 ($grid-gutter-width * 0.5); }
+.page-body > p, .page-body > ul:not(.card-grid) { max-width: 50rem; }
+.page-body > h2 + p { margin-top: 0; }
+.container.contained { max-width: $contained-max-width; }
+
+// Below the xxl cap the containers are full width, so their gutter becomes
+// the header's inset: the hero's edge sits on the bar's edge and the body
+// text sits on the hero copy. On phones the hero goes full-bleed and the
+// text lines up with the bar's contents instead.
+// Below the xxl cap: containers sit 12px in (on the bar's edge), text columns
+// run full width and sit 24px in (on the bar's contents)
+@media (max-width: $header-compact-max) {
+  .container { --bs-gutter-x: #{$header-inset-mobile * 2}; }
+  .container.contained { --bs-gutter-x: #{($header-inset-mobile + $bar-padding-mobile) * 2}; max-width: none; }
+  main.wide:not(.has-hero), .page-body { max-width: none; padding-left: $header-inset-mobile + $bar-padding-mobile; padding-right: $header-inset-mobile + $bar-padding-mobile; }
+}
+
+h1, h2, h3, h4, h5, h6 { color: var(--fg); }
+img { max-width: 100%; height: auto; border-radius: $radius-image; }
+.lede { color: var(--fg); }
+.muted { color: var(--muted); }
+figure { margin: 1.5rem 0; }
+figcaption { color: var(--muted); margin-top: 0.5rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: 0.45em; }
+strong { color: #fff; }
+
+/* Primary button: pill. */
+.cta {
+  @include type('button');
+  display: inline-block;
+  background: var(--button); color: #fff; text-decoration: none;
+  padding: 12px 25px; margin-top: 0.75rem;
+  line-height: 1.4; font-weight: 700;
+  border: 0; border-radius: $radius-button;
+  transition: background-color 0.15s ease;
+}
+.cta:hover { background: var(--button-hover); color: #fff; text-decoration: none; }
+.cta:active { background: var(--button-active); }
+
+/* The footer is components/SiteFooter.vue */
+
+/* Review-phase annotations. Delete at launch. */
+mark.pending {
+  @include type('caption');
+  background: var(--note-bg); color: var(--note);
+  padding: 0.1rem 0.5rem; border-radius: $radius-small; white-space: nowrap;
+}
+.wf-note {
+  @include type('body-reduced');
+  border-left: 3px solid var(--note);
+  background: var(--note-bg); color: var(--note);
+  padding: 0.6rem 0.9rem; margin: 1.2rem 0;
+  border-radius: 0 $radius-image $radius-image 0;
+}

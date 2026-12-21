@@ -1,0 +1,163 @@
+<script setup>
+import { SITE, PROJECTS } from '~/utils/site';
+import { PROJECT_PAGES } from '~/content/projects';
+import { photo } from '~/content/photos';
+
+definePageMeta({ wide: true, hero: true });
+usePage({ title: 'Custom Cabinets in Buffalo, NY', path: '' });
+
+const url = useUrl();
+const hero = photo('home-hero');
+
+// One tile per project page, in the old site's menu order
+const projects = PROJECTS.map((p) => {
+  const page = PROJECT_PAGES[p.slug];
+  const cover = page.photos.find((x) => x.cover) || page.photos.find((x) => x.hero) || page.photos[0];
+  return {
+    to: `/${p.slug}`,
+    image: cover?.src,
+    alt: cover?.alt,
+    position: cover?.position,
+    title: page.title,
+    text: page.lede.replace(/<[^>]+>/g, ''),
+  };
+}).filter((t) => t.image);
+
+// The old home page's three feature cards
+const paths = [
+  {
+    to: '/kitchen-refacing-top-5-customer-questions',
+    icon: 'fa-solid fa-kitchen-set',
+    title: 'Kitchen Cabinet Refacing',
+    text: 'A custom look without the custom price tag. Most projects take 4 to 7 days, and you keep using your kitchen while I work.',
+    more: 'Your questions answered',
+  },
+  {
+    to: '/mudroom-lockers',
+    icon: 'fa-solid fa-door-open',
+    title: 'Mudroom Lockers',
+    text: 'Add organization and character to your home, with room for every hat, coat, boot and glove a WNY winter brings.',
+    more: 'See the lockers',
+  },
+  {
+    to: '/custom-trim',
+    icon: 'fa-solid fa-ruler-combined',
+    title: 'Custom Trim',
+    text: 'Hardwood trim adds value and appeal to any home. Crown molding, chair rail, railings and mantels.',
+    more: 'See the trim work',
+  },
+  {
+    to: '/contact',
+    icon: 'fa-solid fa-pencil',
+    title: 'Design Consultation',
+    text: 'Not quite sure about design? I have seen many solutions and can be a great help in planning and budgeting your next project.',
+    more: 'Request a consultation',
+  },
+];
+
+const bento = ['bento-tall', 'bento-top', 'bento-bottom'].map(photo);
+const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment centers', 'Fireplace mantels', 'Bookshelves', 'Railing systems'];
+</script>
+
+<template>
+  <div>
+    <PageHero
+      eyebrow="Custom carpentry in Western New York"
+      welcome
+      title="Creative Woodworks"
+      :image="hero.src"
+      :alt="hero.alt"
+      :width="hero.w"
+      :height="hero.h"
+      :position="hero.position"
+    >
+      Creative Woodworks takes great pride in the design and customization of
+      <b>one-of-a-kind interior finishes</b>, from furniture pieces and trim to
+      built-in finishes, <b>custom cabinets</b> and full remodels.
+      <template #actions>
+        <NuxtLink class="btn btn-primary" to="/contact">Free estimate</NuxtLink>
+        <a class="btn btn-outline-light" :href="SITE.phoneHref"><i class="fa-solid fa-phone" aria-hidden="true" /> {{ SITE.phone }}</a>
+      </template>
+    </PageHero>
+
+    <TileGallery eyebrow="Recent projects" title="Built for one home only" :items="projects">
+      <p>
+        Made from the finest materials, finished with great care, and designed to
+        fit only your home, each project becomes <b>the focal point of the room</b>.
+        Organize a child's playroom or transform your basement into a lounge
+        complete with bar, wine rack and entertainment system, all custom built
+        to your specifications.
+      </p>
+    </TileGallery>
+
+    <SectionRule />
+
+    <div class="page-body">
+      <div class="row g-4 g-lg-5 align-items-center looking">
+        <div class="col-12 col-lg-6">
+          <p class="upper-tag">Kitchen cabinet refacing</p>
+          <h2>A custom look without the custom price tag</h2>
+          <p>
+            I complete many kitchen remodels every year for customers throughout
+            Western New York. But even more popular are kitchen refacing projects.
+            If you are content with the way your kitchen works for your family,
+            you can <b>eliminate roughly half of the expense</b> of a traditional remodel.
+          </p>
+          <p>
+            Your kitchen stays in working order, and the entire project takes
+            <b>days instead of weeks</b>.
+          </p>
+          <NuxtLink class="cta" to="/kitchens">See kitchen projects</NuxtLink>
+        </div>
+        <div class="col-12 col-lg-6 order-first order-lg-last">
+          <div class="bento">
+            <img class="tall" :src="url(bento[0].src)" :alt="bento[0].alt" :width="bento[0].w" :height="bento[0].h" :style="{ objectPosition: bento[0].position }" loading="lazy" decoding="async">
+            <img :src="url(bento[1].src)" :alt="bento[1].alt" :width="bento[1].w" :height="bento[1].h" :style="{ objectPosition: bento[1].position }" loading="lazy" decoding="async">
+            <img :src="url(bento[2].src)" :alt="bento[2].alt" :width="bento[2].w" :height="bento[2].h" :style="{ objectPosition: bento[2].position }" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <SectionRule />
+
+    <PathGrid eyebrow="Where to start" title="What I build" :items="paths">
+      <p>
+        Our design process starts with the homeowner and includes a needs
+        analysis, so your new finishes are functional, in line with your current
+        and planned decor, and of course <b>one of a kind</b>.
+      </p>
+    </PathGrid>
+
+    <div class="page-body">
+      <ul class="services" v-reveal.children>
+        <li v-for="s in services" :key="s">{{ s }}</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.actions i,
+:deep(.actions i) { margin-right: 0.35em; }
+
+// The old site's service list, set as a row of quiet chips
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -40px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    @include type('body-reduced');
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: $radius-small;
+    background: var(--bg-alt);
+    color: var(--fg-soft);
+    box-shadow: 0 0 0 1px $hairline;
+  }
+}
+</style>

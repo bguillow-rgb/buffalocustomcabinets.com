@@ -1,0 +1,37 @@
+<script setup>
+import { SITE } from '~/utils/site';
+
+// Pages opt into the wide measure with definePageMeta({ wide: true }) and
+// into a tucked hero (no top padding on main) with { hero: true }.
+const route = useRoute();
+const wide = computed(() => Boolean(route.meta.wide));
+const hasHero = computed(() => Boolean(route.meta.hero));
+// Every page closes with the Get in Touch band, except the contact page itself
+const showCta = computed(() => route.path !== '/contact');
+</script>
+
+<template>
+  <div class="d-flex flex-column min-vh-100">
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+    <SiteHeader />
+
+    <main id="main" class="flex-grow-1" :class="{ wide, 'has-hero': hasHero }">
+      <slot />
+    </main>
+
+    <CtaBand v-if="showCta">
+      Not quite sure about design? I have seen many solutions and can be a
+      great help in planning and budgeting your next project. Call me for a
+      quick meeting at <b>{{ SITE.phone }}</b>.
+    </CtaBand>
+
+    <SiteFooter />
+
+    <AlertStack />
+    <SiteAnalytics />
+    <template v-if="SITE.launched">
+      <SchemaLocalBusiness />
+      <SchemaWebSite />
+    </template>
+  </div>
+</template>
