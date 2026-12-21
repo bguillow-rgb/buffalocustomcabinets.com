@@ -10,9 +10,9 @@ export const SITE = {
   owner: 'Bryan Dusenbury',
   url: 'https://buffalocustomcabinets.com',
   locale: 'en-US',
-  // Flip to true at launch, after Bob approves the copy. While false, every
-  // page carries noindex.
-  launched: false,
+  // Launched 2026-12-21 (Bob: "create the github repo and put it live").
+  // Set to false to put noindex back on every page.
+  launched: true,
   description:
     'Custom cabinets, kitchen refacing, mudroom lockers, built-ins and finish carpentry for homes across Buffalo and Western New York. Free estimates: 716-570-4516.',
   // Shorter version for the footer

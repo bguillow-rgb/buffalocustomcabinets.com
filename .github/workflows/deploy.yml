@@ -1,9 +1,8 @@
 name: Deploy site
 
-# Every push to main builds web/ and publishes it to GitHub Pages.
-# Preview build (base /buffalocustomcabinets.com) until launch; at launch set
-# PREVIEW to "" below and add buffalocustomcabinets.com as the custom domain in
-# Settings > Pages.
+# Every push to main builds web/ and publishes it to GitHub Pages at
+# https://buffalocustomcabinets.com (custom domain set in Settings > Pages).
+# Root-base launch build; set PREVIEW: "1" to build for the github.io path instead.
 
 on:
   push:
@@ -35,7 +34,7 @@ jobs:
       - run: npm ci
       - run: npm run generate
         env:
-          PREVIEW: "1"
+          TZ: UTC
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/.output/public
