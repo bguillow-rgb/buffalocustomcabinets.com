@@ -21,8 +21,9 @@ export const SITE = {
   phoneHref: 'tel:+17165704516',
   email: 'duse04@gmail.com',
   // Web3Forms access key for the contact form; its inbox must be duse04@gmail.com.
-  // Empty until the key is created: the form then shows the phone and email instead.
-  leadFormKey: '',
+  // Form "Creative Woodworks leads" in Bob's Web3Forms account (created 2026-12-21).
+  // If this is emptied, the form shows the phone and email instead of sending.
+  leadFormKey: '6d6aea69-4ae2-4534-a8c8-cb33014f9881',
   facebook: 'https://www.facebook.com/creativeww/',
   area: 'Buffalo and Western New York',
   sameAs: ['https://www.facebook.com/creativeww/'],
