@@ -37,6 +37,7 @@ jobs:
           TZ: UTC
           # GA4 property 571271778 (in Bob's Timberline account), stream buffalocustomcabinets.com
           NUXT_PUBLIC_GA4_ID: G-3XJ5ENRPL7
+      - run: bash scripts/keep-live-assets.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/.output/public
