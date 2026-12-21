@@ -11,8 +11,9 @@ defineProps({
   // false for bars with no menu
   expand: { type: Boolean, default: true },
   label: { type: String, default: 'Main' },
-  // 'center' puts the links in the middle of the bar; 'start' runs them after the brand
-  navAlign: { type: String, default: 'center' },
+  // 'center' puts the links in the middle of the bar; 'start' runs them after
+  // the brand; 'spread' spaces them evenly between the brand and the button
+  navAlign: { type: String, default: 'spread' },
 });
 
 const root = ref(null);
@@ -174,6 +175,24 @@ watch(
     // Left-aligned: the links run on from the brand, first link flush with its edge
     &.nav-start :deep(.navbar-nav) {
       margin-left: -12px;
+    }
+
+    // Spread (Bob, 2026-12-21: "bold and equally spaced"): the links fill the
+    // space between the brand and the button with equal gaps, set semibold
+    &.nav-spread :deep(.offcanvas-body) {
+      flex-grow: 1;
+    }
+
+    &.nav-spread :deep(.navbar-nav) {
+      flex: 1 1 auto;
+      justify-content: space-evenly;
+      width: auto;
+      padding-inline: 8px;
+    }
+
+    &.nav-spread :deep(.nav-link) {
+      font-weight: 600;
+      letter-spacing: 0.005em;
     }
   }
 }
