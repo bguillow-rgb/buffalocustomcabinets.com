@@ -150,10 +150,17 @@ watch(
       align-items: center;
     }
 
+    // max-content: a centered nav is absolutely positioned from left: 50%, so
+    // without it the links only get half the bar and wrap to two lines
     :deep(.navbar-nav) {
       --bs-navbar-nav-link-padding-x: 12px;
       gap: 0;
       margin: 0;
+      width: max-content;
+    }
+
+    :deep(.nav-link) {
+      white-space: nowrap;
     }
 
     // Centered in the bar itself, not in the space left between the brand and the button
