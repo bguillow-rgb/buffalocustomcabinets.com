@@ -78,16 +78,11 @@ watch(
     margin: 0;
   }
 
-  // The brand is a two-letter mark, set extra bold. The box is exactly one
-  // 24px line so the bar centers it; the larger period sits on the same
-  // baseline with a zero line-height, so it adds nothing to the box.
-  // The wordmark itself is BrandMark.vue; this only places it in the bar
+  // The wordmark itself is BrandMark.vue (stacked, 34px tall); this only
+  // places it in the bar
   :deep(.navbar-brand) {
     padding: 0;
     margin-right: 20px;
-    // Caps sit high in a line box (descender space below); nudge to optical center
-    position: relative;
-    top: 1px;
   }
 
   // Links and buttons in the bar share one size: 14px on a 28px line, 40px tall

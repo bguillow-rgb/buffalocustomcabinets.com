@@ -1,6 +1,7 @@
 <template>
   <NuxtLink class="brand-mark" to="/" :title="SITE.name" :aria-label="`${SITE.name}, home`">
-    CW<span class="dot">.</span><span class="visually-hidden"> {{ SITE.name }}</span>
+    <span class="top" aria-hidden="true">Creative</span>
+    <span class="bottom" aria-hidden="true">Woodworks</span>
   </NuxtLink>
 </template>
 
@@ -9,28 +10,35 @@ import { SITE } from '~/utils/site';
 </script>
 
 <style scoped lang="scss">
-// The wordmark: extra-bold "CW" with an amber period. The box is one 24px
-// line; the larger period sits on the same baseline with a zero line-height
-// so it adds nothing to the box.
+// The wordmark (Bob's pick, option B, 2026-12-21): a small tracked amber
+// "CREATIVE" stacked over an extra-bold "Woodworks". The box is 34px tall so
+// it centers in the 40px header bar.
 .brand-mark {
-  display: block;
-  height: 24px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 34px;
   font-family: $font-display;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 24px;
-  letter-spacing: -0.04em;
+  line-height: 1;
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
 
   &:hover { color: #fff; text-decoration: none; }
 
-  .dot {
+  .top {
     color: var(--accent);
-    font-size: 30px;
-    line-height: 0;
-    vertical-align: baseline;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .bottom {
+    margin-top: 3px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
   }
 }
 </style>
