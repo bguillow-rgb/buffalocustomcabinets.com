@@ -10,6 +10,9 @@
 //   gemini.google.com OR claude.ai OR copilot.microsoft.com
 // No special tracking code needed; the referrer header is captured
 // automatically by gtag's page_view event.
+//
+// Key events (marked in GA4 property 571271778): phone_click, fired here for
+// any tel: link, and generate_lead, fired by ContactForm after a lead sends.
 const { ga4Id, gscVerification } = useRuntimeConfig().public;
 
 const isProd = !import.meta.dev;
@@ -26,7 +29,11 @@ if (enableAnalytics) {
       innerHTML: `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', ${JSON.stringify(ga4Id)}, { anonymize_ip: true, send_page_view: true });`,
+gtag('config', ${JSON.stringify(ga4Id)}, { anonymize_ip: true, send_page_view: true });
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (a) gtag('event', 'phone_click', { link_url: a.href, page_path: location.pathname });
+});`,
     },
   );
 }

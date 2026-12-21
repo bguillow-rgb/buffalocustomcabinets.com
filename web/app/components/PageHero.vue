@@ -1,8 +1,30 @@
 <template>
   <section class="container" :class="{ tuck, 'has-rule': rule }">
-    <div class="hero" :class="[`hero-${size}`, { 'hero-welcome': welcome, 'hero-fade': fade }]">
-      <div class="photo-wrap">
+    <div
+      class="hero"
+      :class="[`hero-${size}`, { 'hero-welcome': welcome, 'hero-fade': fade }]"
+      @touchstart.passive="onTouchStart"
+      @touchend.passive="onTouchEnd"
+    >
+      <div class="photo-wrap" :class="{ 'is-carousel': hasSlides }">
+        <template v-if="hasSlides">
+          <img
+            v-for="(s, i) in slides"
+            :key="s.src"
+            class="photo slide"
+            :class="slideClass(i)"
+            :src="i === 0 || loadRest ? url(s.src) : undefined"
+            :alt="i === current ? s.alt : ''"
+            :aria-hidden="i === current ? undefined : 'true'"
+            :width="s.w || undefined"
+            :height="s.h || undefined"
+            :loading="i === 0 ? 'eager' : 'lazy'"
+            :fetchpriority="i === 0 ? 'high' : undefined"
+            :style="{ objectPosition: s.position || 'center 50%' }"
+          >
+        </template>
         <img
+          v-else
           class="photo"
           :src="url(image)"
           :alt="alt"
@@ -29,6 +51,42 @@
         </div>
         <div v-if="$slots.actions" class="actions">
           <slot name="actions" />
+        </div>
+      </div>
+
+      <div
+        v-if="hasSlides"
+        class="carousel-controls"
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Project photos"
+        @mouseenter="hovering = true"
+        @mouseleave="hovering = false"
+        @focusin="hovering = true"
+        @focusout="hovering = false"
+      >
+        <NuxtLink v-if="slides[current].to" class="slide-label" :to="slides[current].to">
+          {{ slides[current].label }} <i class="fa-solid fa-arrow-right" aria-hidden="true" />
+        </NuxtLink>
+        <div class="slide-dots">
+          <button
+            v-for="(s, i) in slides"
+            :key="s.src"
+            type="button"
+            class="slide-dot"
+            :class="{ active: i === current }"
+            :aria-label="`Show photo ${i + 1} of ${slides.length}: ${s.label || s.alt}`"
+            :aria-current="i === current ? 'true' : undefined"
+            @click="go(i)"
+          />
+        </div>
+        <div class="slide-arrows">
+          <button type="button" class="slide-arrow" aria-label="Previous photo" @click="step(-1)">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true" />
+          </button>
+          <button type="button" class="slide-arrow" aria-label="Next photo" @click="step(1)">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </div>
@@ -62,9 +120,86 @@ const props = defineProps({
   fade: { type: Boolean, default: true },
   // Hairline rule under the hero, like every other section break
   rule: { type: Boolean, default: true },
+  // Optional carousel: [{ src, alt, w, h, position, label, to }]. When given,
+  // the photos slide in from the side every `interval` ms, with arrows, dots
+  // and a label linking to the slide's project. `image` stays required as
+  // the fallback and should match slides[0].
+  slides: { type: Array, default: () => [] },
+  interval: { type: Number, default: 6000 },
 });
 
 const url = useUrl();
+
+// Carousel state. Slides sit off to one side; the active one is at 0 and the
+// one it replaced exits to the other side. Only those two animate, so the
+// rest can jump sides without being seen when the direction changes.
+const hasSlides = computed(() => props.slides.length > 1);
+const current = ref(0);
+const previous = ref(-1);
+const dir = ref(1);
+const hovering = ref(false);
+const loadRest = ref(false);
+let timer = null;
+let reduceMotion = false;
+
+function slideClass(i) {
+  if (i === current.value) return 'is-active';
+  if (i === previous.value) return dir.value > 0 ? 'is-leaving-left' : 'is-leaving-right';
+  return dir.value > 0 ? 'is-waiting-right' : 'is-waiting-left';
+}
+
+async function go(i, direction) {
+  const n = props.slides.length;
+  const next = ((i % n) + n) % n;
+  if (next === current.value) return;
+  const d = direction || (next > current.value ? 1 : -1);
+  if (d !== dir.value) {
+    // Park the waiting slides on the entering side first, without animating
+    dir.value = d;
+    previous.value = -1;
+    await nextTick();
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  }
+  previous.value = current.value;
+  current.value = next;
+  restart();
+}
+
+function step(d) {
+  go(current.value + d, d);
+}
+
+function restart() {
+  clearInterval(timer);
+  if (reduceMotion || !hasSlides.value) return;
+  timer = setInterval(() => {
+    if (!hovering.value && !document.hidden) step(1);
+  }, props.interval);
+}
+
+// Swipe on phones: a mostly horizontal drag of 40px or more changes slide
+let touchX = 0;
+let touchY = 0;
+function onTouchStart(e) {
+  touchX = e.changedTouches[0].clientX;
+  touchY = e.changedTouches[0].clientY;
+}
+function onTouchEnd(e) {
+  if (!hasSlides.value) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+}
+
+onMounted(() => {
+  if (!hasSlides.value) return;
+  reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The first photo loads with the page; the rest once it has settled
+  setTimeout(() => { loadRest.value = true; }, 1200);
+  restart();
+});
+
+onBeforeUnmount(() => clearInterval(timer));
 
 // object-position maps a point of the image onto the same point of the box,
 // so to hold an image point at the centre we start from 50% and shift by
@@ -158,6 +293,151 @@ const crop = computed(() => {
   height: 100%;
   object-fit: cover;
   border-radius: 0;
+}
+
+// Carousel slides: stacked, each one parked off to a side until it slides
+// in. A slow zoom on the active photo keeps the hero moving between slides.
+.is-carousel .slide {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: none;
+}
+
+.is-carousel .slide.is-waiting-left { transform: translateX(-100%); }
+
+.is-carousel .slide.is-active {
+  transform: translateX(0);
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  animation: hero-drift 9s ease-out both;
+}
+
+.is-carousel .slide.is-leaving-left,
+.is-carousel .slide.is-leaving-right {
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.is-carousel .slide.is-leaving-left { transform: translateX(-100%); }
+.is-carousel .slide.is-leaving-right { transform: translateX(100%); }
+
+@keyframes hero-drift {
+  from { scale: 1; }
+  to { scale: 1.06; }
+}
+
+// Arrows, dots and the project label, bottom right, level with the copy's
+// bottom edge
+.carousel-controls {
+  position: absolute;
+  right: $header-inset-mobile + $bar-padding-mobile;
+  bottom: 48px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  @media (min-width: $lg-min) {
+    bottom: 72px;
+  }
+
+  @media (min-width: $header-desktop-min) {
+    right: max(24px, calc((100cqw - #{$contained-max-width - $grid-gutter-width}) / 2));
+  }
+
+  // Phones: the copy fills the bottom, so the controls go to the top right
+  // under the bar
+  @media (max-width: $sm-max) {
+    top: $header-height-mobile + 16px;
+    bottom: auto;
+    gap: 0.5rem;
+
+    .slide-label,
+    .slide-dots {
+      display: none;
+    }
+  }
+}
+
+.slide-label {
+  @include type('body-reduced');
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+
+  i {
+    font-size: 0.8em;
+    margin-left: 0.25rem;
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: #fff;
+
+    i { transform: translateX(3px); }
+  }
+}
+
+.slide-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.slide-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: width 0.3s ease, background-color 0.3s ease;
+
+  &:hover { background: rgba(255, 255, 255, 0.75); }
+
+  &.active {
+    width: 22px;
+    background: var(--accent);
+  }
+}
+
+.slide-arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.slide-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(18, 20, 23, 0.45);
+  color: #fff;
+  font-size: 14px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-carousel .slide.is-active,
+  .is-carousel .slide.is-leaving-left,
+  .is-carousel .slide.is-leaving-right {
+    transition: none;
+    animation: none;
+  }
 }
 
 // Dot-matrix texture over the photo, under the gradient

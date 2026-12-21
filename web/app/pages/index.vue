@@ -9,6 +9,17 @@ usePage({ title: 'Custom Cabinets in Buffalo, NY', path: '' });
 const url = useUrl();
 const hero = photo('home-hero');
 
+// Hero carousel: the home photo, then each project page's own hero photo,
+// each labeled with and linking to its project
+const slides = [
+  { ...hero, label: 'Kitchens', to: '/kitchens' },
+  ...PROJECTS.filter((p) => p.slug !== 'kitchens').map((p) => {
+    const page = PROJECT_PAGES[p.slug];
+    const h = page.photos.find((x) => x.hero) || page.photos[0];
+    return { ...h, position: h.position || 'center 50%', label: page.title, to: `/${p.slug}` };
+  }),
+];
+
 // One tile per project page, in the old site's menu order
 const projects = PROJECTS.map((p) => {
   const page = PROJECT_PAGES[p.slug];
@@ -70,6 +81,7 @@ const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment ce
       :width="hero.w"
       :height="hero.h"
       :position="hero.position"
+      :slides="slides"
     >
       Creative Woodworks takes great pride in the design and customization of
       <b>one-of-a-kind interior finishes</b>, from furniture pieces and trim to

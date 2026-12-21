@@ -85,6 +85,7 @@ async function onSubmit(values) {
       message: values.message,
       botcheck: botcheck.value,
     });
+    window.gtag?.('event', 'generate_lead', { project: values.project });
     sentName.value = values.name.split(' ')[0];
     sent.value = true;
   } catch (err) {
