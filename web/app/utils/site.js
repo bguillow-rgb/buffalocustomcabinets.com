@@ -20,6 +20,9 @@ export const SITE = {
   phone: '716-570-4516',
   phoneHref: 'tel:+17165704516',
   email: 'duse04@gmail.com',
+  // Web3Forms access key for the contact form; its inbox must be duse04@gmail.com.
+  // Empty until the key is created: the form then shows the phone and email instead.
+  leadFormKey: '',
   facebook: 'https://www.facebook.com/creativeww/',
   area: 'Buffalo and Western New York',
   sameAs: ['https://www.facebook.com/creativeww/'],
@@ -43,6 +46,7 @@ export const NAV = [
   { label: 'Built-Ins', href: '/built-ins' },
   { label: 'Custom Trim', href: '/custom-trim' },
   { label: 'Basements', href: '/basements' },
+  { label: 'Articles', href: '/articles' },
   { label: 'About', href: '/about' },
 ];
 
@@ -56,6 +60,7 @@ export const FOOTER_GROUPS = [
     title: 'Around here',
     links: [
       { label: 'About', href: '/about' },
+      { label: 'Articles', href: '/articles' },
       { label: 'Kitchen refacing questions', href: '/kitchen-refacing-top-5-customer-questions' },
       { label: 'Contact', href: '/contact' },
     ],
