@@ -1,57 +1,23 @@
 #!/usr/bin/env bash
-# Ping IndexNow with all URLs in the sitemap so search engines re-crawl
-# quickly. Run after each deploy.
+# Ping IndexNow (Bing, Yandex, Seznam, Naver) with every URL in the live
+# sitemap so they re-crawl soon after a deploy.
 #
-# Requires: PUBLIC_INDEXNOW_KEY env var set (run generate-indexnow-key.sh
-# once first), curl, and a populated dist/sitemap-0.xml from a recent build.
+# The key file is public/<key>.txt (served at the site root). The key is
+# read from that file, so no env var is needed.
 #
 # Usage:  bash scripts/indexnow-ping.sh
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
 
-if [ -z "${PUBLIC_INDEXNOW_KEY:-}" ]; then
-  echo "ERROR: PUBLIC_INDEXNOW_KEY not set. Run generate-indexnow-key.sh first."
-  exit 1
-fi
+SITE="https://buffalocustomcabinets.com"
+KEY_FILE=$(ls public/ | grep -E '^[0-9a-f]{32}\.txt$' | head -1)
+[ -n "$KEY_FILE" ] || { echo "ERROR: no IndexNow key file in public/. Run generate-indexnow-key.sh."; exit 1; }
+KEY="${KEY_FILE%.txt}"
 
-SITE="https://stickpicks.app"
-SITEMAP="dist/sitemap-0.xml"
+URLS=$(curl -fsS "$SITE/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+COUNT=$(echo "$URLS" | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')
 
-if [ ! -f "$SITEMAP" ]; then
-  echo "ERROR: $SITEMAP not found. Run 'npm run build' first."
-  exit 1
-fi
-
-# Extract URLs from the sitemap. Astro sitemap format: <loc>URL</loc>.
-URLS=$(grep -oE '<loc>[^<]+</loc>' "$SITEMAP" | sed -E 's|<loc>([^<]+)</loc>|"\1"|' | paste -sd, -)
-
-PAYLOAD=$(cat <<EOF
-{
-  "host": "stickpicks.app",
-  "key": "$PUBLIC_INDEXNOW_KEY",
-  "keyLocation": "$SITE/$PUBLIC_INDEXNOW_KEY.txt",
-  "urlList": [$URLS]
-}
-EOF
-)
-
-echo "==> Pinging IndexNow with $(echo "$URLS" | tr ',' '\n' | wc -l | tr -d ' ') URLs"
-
-# IndexNow accepts pings from any participating engine; api.indexnow.org
-# fans out. Bing also has its own endpoint.
-RESPONSE=$(curl -sS -X POST "https://api.indexnow.org/indexnow" \
+echo "==> Pinging IndexNow with $COUNT URLs"
+curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
   -H "Content-Type: application/json; charset=utf-8" \
-  -d "$PAYLOAD" \
-  -w "\n%{http_code}")
-
-CODE=$(echo "$RESPONSE" | tail -n 1)
-BODY=$(echo "$RESPONSE" | sed '$d')
-
-if [ "$CODE" = "200" ] || [ "$CODE" = "202" ]; then
-  echo "==> IndexNow accepted (HTTP $CODE)"
-else
-  echo "==> IndexNow returned HTTP $CODE"
-  echo "$BODY"
-  exit 1
-fi
+  -d "{\"host\":\"buffalocustomcabinets.com\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":$URLS}"
