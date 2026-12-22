@@ -37,7 +37,7 @@ export const breadcrumbs = (crumbs) => ({
   })),
 });
 
-export const service = ({ name, path, description, serviceType, image }) => ({
+export const service = ({ name, path, description, serviceType, image, towns }) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${abs(path)}#service`,
@@ -47,7 +47,7 @@ export const service = ({ name, path, description, serviceType, image }) => ({
   url: abs(path),
   ...(image ? { image: abs(image) } : {}),
   provider: { '@id': BUSINESS_ID },
-  areaServed: AREA_SERVED,
+  areaServed: towns ? towns.map(place) : AREA_SERVED,
 });
 
 export const webPage = ({ type = 'WebPage', name, path, description, ...rest }) => ({

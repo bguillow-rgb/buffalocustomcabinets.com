@@ -8,7 +8,7 @@ import { breadcrumbs, useSchema, webPage } from '~/utils/schema';
 definePageMeta({ wide: true, hero: true });
 
 usePage({
-  title: 'Articles',
+  seoTitle: 'Kitchen & Cabinet Planning Articles | Creative Woodworks',
   path: '/articles',
   description:
     'Planning advice from a Western New York cabinetmaker: kitchen remodels, custom versus stock cabinets and mudroom lockers.',

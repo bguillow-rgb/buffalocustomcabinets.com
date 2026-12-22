@@ -14,7 +14,7 @@ const route = useRoute();
 const page = computed(() => PROJECT_PAGES[route.params.project]);
 
 usePage({
-  title: page.value.title,
+  seoTitle: page.value.seoTitle,
   path: `/${page.value.slug}`,
   description: page.value.description,
   image: page.value.og,
@@ -89,12 +89,16 @@ const more = computed(() =>
 
     <PhotoGrid
       v-if="page.photos.length"
-      eyebrow="Recent work"
+      eyebrow="My work"
       :title="`${page.title} photos`"
       :photos="page.photos"
     >
       <p>Every piece designed for one home and built in my shop. Tap any photo to see it full size.</p>
     </PhotoGrid>
+
+    <SectionRule />
+
+    <TownLinks><p>{{ page.area }}</p></TownLinks>
 
     <SectionRule />
 

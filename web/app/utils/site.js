@@ -14,7 +14,7 @@ export const SITE = {
   // Set to false to put noindex back on every page.
   launched: true,
   description:
-    'Custom cabinets, kitchen refacing, mudroom lockers, built-ins and finish carpentry for homes across Buffalo and Western New York. Free estimates: 716-570-4516.',
+    'Custom cabinets, kitchen refacing, mudroom lockers, built-ins and trim for homes in Buffalo, Hamburg, Orchard Park and the Southtowns. Free estimates: 716-570-4516.',
   // Shorter version for the footer
   tagline: 'Custom cabinets and finish carpentry for homes across Western New York.',
   phone: '716-570-4516',
@@ -61,6 +61,7 @@ export const FOOTER_GROUPS = [
     title: 'Around here',
     links: [
       { label: 'About', href: '/about' },
+      { label: 'Where I work', href: '/areas' },
       { label: 'Articles', href: '/articles' },
       { label: 'Kitchen refacing questions', href: '/kitchen-refacing-top-5-customer-questions' },
       { label: 'Contact', href: '/contact' },

@@ -4,7 +4,7 @@ import { PROJECT_PAGES } from '~/content/projects';
 import { photo } from '~/content/photos';
 
 definePageMeta({ wide: true, hero: true });
-usePage({ title: 'Custom Cabinets in Buffalo, NY', path: '' });
+usePage({ seoTitle: 'Custom Cabinets in Buffalo, NY | Creative Woodworks', path: '' });
 
 const url = useUrl();
 const hero = photo('home-hero');
@@ -73,7 +73,7 @@ const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment ce
 <template>
   <div>
     <PageHero
-      eyebrow="Custom carpentry in Western New York"
+      eyebrow="Custom cabinets in Buffalo and the Southtowns"
       welcome
       title="Creative Woodworks"
       :image="hero.src"
@@ -146,6 +146,12 @@ const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment ce
         <li v-for="s in services" :key="s">{{ s }}</li>
       </ul>
     </div>
+
+    <SectionRule />
+
+    <TownLinks>
+      <p>I build kitchens, mudroom lockers, built-ins and trim for homes in Buffalo and across the Southtowns.</p>
+    </TownLinks>
   </div>
 </template>
 

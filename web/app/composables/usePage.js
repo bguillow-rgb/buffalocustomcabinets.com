@@ -4,12 +4,15 @@ import { SITE } from '~/utils/site';
 // and Twitter tags that give the link a preview card in Slack, iMessage,
 // LinkedIn and the like. Call once at the top of each page's <script setup>.
 //
-// opts: { title, description, path, image, noindex }
+// opts: { title, seoTitle, description, path, image, noindex }
+//   seoTitle: the full <title>, used as is. Service and town first, 60
+//   characters or fewer. Without it the title is "Creative Woodworks - {title}".
 //   image: root-relative path to a 1200x630 JPEG under /public, defaulting to
 //   the site-wide card in /assets/og
 export const usePage = (opts = {}) => {
   const {
     title,
+    seoTitle,
     description = SITE.description,
     path = '',
     image = '/assets/og/creative-woodworks.jpg',
@@ -21,8 +24,7 @@ export const usePage = (opts = {}) => {
   // Share images need an absolute URL on the host that is actually serving
   // the build, so the preview build points at the preview host
   const imageUrl = `${config.public.siteUrl}${config.app.baseURL}${image.replace(/^\//, '')}`;
-  // Every page title starts with the site name: "Creative Woodworks - Kitchens"
-  const fullTitle = title ? `${SITE.name} - ${title}` : SITE.name;
+  const fullTitle = seoTitle || (title ? `${SITE.name} - ${title}` : SITE.name);
   const hideFromSearch = noindex || !SITE.launched;
 
   const meta = [

@@ -18,7 +18,7 @@ const others = computed(() => ARTICLES.filter((x) => x.slug !== a.value.slug));
 const path = `/articles/${a.value.slug}`;
 const url = `${SITE.url}${path}`;
 
-usePage({ title: a.value.seoTitle, path, description: a.value.description });
+usePage({ seoTitle: a.value.seoTitle, path, description: a.value.description });
 
 const text = (s) => s.replace(/<[^>]+>/g, '');
 

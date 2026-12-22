@@ -4,7 +4,7 @@ import { breadcrumbs, useSchema } from '~/utils/schema';
 // Duse's article from the old site (2016-2018), same URL as before.
 // The original was titled "Top 5" but answered four questions; kept as he wrote it.
 usePage({
-  title: 'Kitchen Refacing: Top Customer Questions',
+  seoTitle: 'Kitchen Refacing Questions Answered | Creative Woodworks',
   path: '/kitchen-refacing-top-5-customer-questions',
   description:
     'What kitchen refacing is, how it is done, how long it takes and how long it lasts, answered by a Western New York cabinetmaker who does it every year.',

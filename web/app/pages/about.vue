@@ -5,7 +5,7 @@ import { OWNER_ID, breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true, hero: true });
 usePage({
-  title: 'About',
+  seoTitle: 'About Bryan Dusenbury | Creative Woodworks, Buffalo NY',
   path: '/about',
   description:
     'Bryan Dusenbury of Creative Woodworks: custom cabinets, built-ins and finish carpentry for homes, lake cottages and summer homes across Western New York.',

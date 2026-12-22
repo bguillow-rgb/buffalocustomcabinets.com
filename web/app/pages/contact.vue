@@ -4,7 +4,7 @@ import { breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true });
 usePage({
-  title: 'Contact',
+  seoTitle: 'Free Estimates | Creative Woodworks, Buffalo & Southtowns',
   path: '/contact',
   description:
     'Free estimates for custom cabinets, kitchen refacing, mudroom lockers, built-ins and trim in Buffalo and Western New York. Call Bryan Dusenbury at 716-570-4516.',

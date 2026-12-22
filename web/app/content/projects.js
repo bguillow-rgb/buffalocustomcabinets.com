@@ -2,6 +2,8 @@
 // (buffalocustomcabinets.com, Wayback captures 2010-2019). Typos fixed and
 // dashes turned into commas; otherwise his words. Photos are the ones the old
 // project pages showed, recovered at full size (see photos.js).
+// Added 2026-12-22 for search: seoTitle, the towns in each description, and
+// each page's `area` line.
 import { PHOTOS } from './photos';
 
 export const PROJECT_PAGES = {
@@ -9,8 +11,10 @@ export const PROJECT_PAGES = {
     label: 'Kitchens',
     eyebrow: 'Kitchen remodels and refacing',
     title: 'Kitchen Remodel',
+    seoTitle: 'Kitchen Remodel & Cabinet Refacing in Buffalo, NY',
+    area: 'I remodel and reface kitchens and build custom kitchen cabinets in Buffalo and across the Southtowns.',
     description:
-      'Custom kitchen cabinets, kitchen remodels and kitchen cabinet refacing in Buffalo and Western New York. A custom look without the custom price tag.',
+      'Kitchen remodels, custom kitchen cabinets and cabinet refacing in Buffalo, Hamburg, Orchard Park and the Southtowns. Free estimates: 716-570-4516.',
     lede:
       'I complete many kitchen remodels every year for customers throughout Western New York that want to change their layout, add cabinets and reconfigure counter space. But even more popular are <b>kitchen refacing</b> projects.',
     body: [
@@ -37,8 +41,10 @@ export const PROJECT_PAGES = {
     label: 'Mudroom Lockers',
     eyebrow: 'One of my most requested projects',
     title: 'Mudroom Lockers',
+    seoTitle: 'Custom Mudroom Lockers in Buffalo & Hamburg, NY',
+    area: 'I design, build and install mudroom lockers in Buffalo and across the Southtowns.',
     description:
-      'Custom mudroom lockers built in Buffalo and Western New York: storage, a place to sit, and room for every coat, boot and glove a WNY winter brings.',
+      'Custom mudroom lockers with benches, built and installed in Buffalo, Hamburg, Orchard Park and the Southtowns. Free estimates: 716-570-4516.',
     lede:
       'Mudroom lockers are one of my most requested projects. You\u2019ll love the new storage space that well designed lockers provide.',
     body: [
@@ -52,6 +58,8 @@ export const PROJECT_PAGES = {
     label: 'Built-Ins',
     eyebrow: 'Bookshelves, desks, entertainment centers',
     title: 'Built-Ins',
+    seoTitle: 'Custom Built-Ins in Buffalo, NY | Creative Woodworks',
+    area: 'I build bookcases, desks and entertainment centers for homes in Buffalo and across the Southtowns.',
     description:
       'Custom built-ins in Buffalo and Western New York: bookshelves, work desks and entertainment centers that add appeal and value to your home.',
     lede:
@@ -65,6 +73,8 @@ export const PROJECT_PAGES = {
     label: 'Custom Trim',
     eyebrow: 'Finish carpentry',
     title: 'Custom Trim',
+    seoTitle: 'Custom Trim & Finish Carpentry in Buffalo, NY',
+    area: 'I do trim and finish carpentry in Buffalo and across the Southtowns.',
     description:
       'Custom trim and finish carpentry in Buffalo and Western New York: crown molding, chair rail, decorative railings and mantels.',
     lede:
@@ -79,6 +89,8 @@ export const PROJECT_PAGES = {
     label: 'Basements',
     eyebrow: 'Make the most of your space',
     title: 'Basement Remodel',
+    seoTitle: 'Basement Remodel & Finishing in Buffalo, NY',
+    area: 'I remodel and finish basements in Buffalo and across the Southtowns.',
     description:
       'Basement remodels in Buffalo and Western New York: custom built-ins, trim and bars that turn storage space into living space.',
     lede:
@@ -94,6 +106,8 @@ export const PROJECT_PAGES = {
     label: 'Railings',
     eyebrow: 'Railing systems',
     title: 'Railing Systems',
+    seoTitle: 'Custom Stair Railings in Buffalo, NY | Creative Woodworks',
+    area: 'I build and install railings in Buffalo and across the Southtowns.',
     description:
       'Custom railing systems in Buffalo and Western New York: curved iron, oak and wrought iron railings built and installed by Creative Woodworks.',
     lede:
