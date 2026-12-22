@@ -1,6 +1,5 @@
 # buffalocustomcabinets.com, robots.txt
-# Allow everyone, including AI crawlers. Pages stay out of search via
-# noindex meta tags until launch.
+# Allow everyone, including AI crawlers.
 
 User-agent: *
 Allow: /

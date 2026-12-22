@@ -2,6 +2,8 @@
 import { ARTICLES } from '~/content/articles';
 import { photoByFile, longDate } from '~/utils/articles';
 import { photo } from '~/content/photos';
+import { SITE } from '~/utils/site';
+import { breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true, hero: true });
 
@@ -11,6 +13,24 @@ usePage({
   description:
     'Planning advice from a Western New York cabinetmaker: kitchen remodels, custom versus stock cabinets and mudroom lockers.',
 });
+
+useSchema([
+  webPage({
+    type: 'CollectionPage',
+    name: 'Articles',
+    path: '/articles',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: ARTICLES.map((a, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: a.seoTitle,
+        url: `${SITE.url}/articles/${a.slug}`,
+      })),
+    },
+  }),
+  breadcrumbs([{ name: 'Articles', path: '/articles' }]),
+]);
 
 const hero = photo('about-hero');
 const cards = ARTICLES.map((a) => ({ ...a, img: photoByFile(a.hero) }));

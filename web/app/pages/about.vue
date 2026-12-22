@@ -1,6 +1,7 @@
 <script setup>
 import { SITE } from '~/utils/site';
 import { photo } from '~/content/photos';
+import { OWNER_ID, breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true, hero: true });
 usePage({
@@ -9,6 +10,11 @@ usePage({
   description:
     'Bryan Dusenbury of Creative Woodworks: custom cabinets, built-ins and finish carpentry for homes, lake cottages and summer homes across Western New York.',
 });
+
+useSchema([
+  webPage({ type: 'AboutPage', name: 'About Creative Woodworks', path: '/about', mainEntity: { '@id': OWNER_ID } }),
+  breadcrumbs([{ name: 'About', path: '/about' }]),
+]);
 
 const url = useUrl();
 const hero = photo('about-hero');

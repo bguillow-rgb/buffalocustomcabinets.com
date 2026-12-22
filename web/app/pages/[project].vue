@@ -1,6 +1,7 @@
 <script setup>
 import { PROJECT_PAGES } from '~/content/projects';
 import { SITE, PROJECTS } from '~/utils/site';
+import { breadcrumbs, service, useSchema } from '~/utils/schema';
 
 definePageMeta({
   wide: true,
@@ -20,6 +21,17 @@ usePage({
 });
 
 const hero = computed(() => page.value.photos.find((p) => p.hero) || page.value.photos[0]);
+
+useSchema([
+  service({
+    name: page.value.title,
+    serviceType: page.value.slug === 'kitchens' ? 'Kitchen remodeling and cabinet refacing' : page.value.title,
+    path: `/${page.value.slug}`,
+    description: page.value.description,
+    image: hero.value.src,
+  }),
+  breadcrumbs([{ name: page.value.label, path: `/${page.value.slug}` }]),
+]);
 
 // The other five projects, as a scroller at the bottom of the page
 const more = computed(() =>

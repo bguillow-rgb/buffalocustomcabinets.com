@@ -2,6 +2,7 @@
 import { ARTICLES, article } from '~/content/articles';
 import { photoByFile, longDate } from '~/utils/articles';
 import { SITE, PROJECTS } from '~/utils/site';
+import { BUSINESS_ID, OWNER_ID } from '~/utils/schema';
 
 definePageMeta({
   wide: true,
@@ -36,8 +37,8 @@ useHead({
         dateModified: a.value.published,
         inLanguage: 'en-US',
         mainEntityOfPage: url,
-        author: { '@type': 'Person', name: SITE.owner },
-        publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+        author: { '@type': 'Person', '@id': OWNER_ID, name: SITE.owner, url: `${SITE.url}/about` },
+        publisher: { '@type': 'HomeAndConstructionBusiness', '@id': BUSINESS_ID, name: SITE.name, url: SITE.url },
         speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.quick-answer'] },
       },
       {

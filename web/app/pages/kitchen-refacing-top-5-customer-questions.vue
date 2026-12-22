@@ -1,4 +1,6 @@
 <script setup>
+import { breadcrumbs, useSchema } from '~/utils/schema';
+
 // Duse's article from the old site (2016-2018), same URL as before.
 // The original was titled "Top 5" but answered four questions; kept as he wrote it.
 usePage({
@@ -36,6 +38,11 @@ const faqs = [
     ],
   },
 ];
+
+useSchema(breadcrumbs([
+  { name: 'Kitchens', path: '/kitchens' },
+  { name: 'Kitchen refacing questions', path: '/kitchen-refacing-top-5-customer-questions' },
+]));
 
 // FAQPage schema: editorial Q&A written by the site itself
 useHead({

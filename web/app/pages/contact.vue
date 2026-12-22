@@ -1,5 +1,6 @@
 <script setup>
 import { SITE } from '~/utils/site';
+import { breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true });
 usePage({
@@ -8,6 +9,11 @@ usePage({
   description:
     'Free estimates for custom cabinets, kitchen refacing, mudroom lockers, built-ins and trim in Buffalo and Western New York. Call Bryan Dusenbury at 716-570-4516.',
 });
+
+useSchema([
+  webPage({ type: 'ContactPage', name: 'Contact Creative Woodworks', path: '/contact' }),
+  breadcrumbs([{ name: 'Contact', path: '/contact' }]),
+]);
 
 const ways = [
   { icon: 'fa-solid fa-phone', label: 'Call or text', text: SITE.phone, href: SITE.phoneHref },
