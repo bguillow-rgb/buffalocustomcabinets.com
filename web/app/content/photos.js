@@ -2,7 +2,10 @@
 // Wayback Machine (buffalocustomcabinets.com uploads, 2010-2018), auto-oriented,
 // capped at 2000px, EXIF stripped. Alt text written from looking at each photo.
 // Files named 2021_ to 2025_ with words are from Duse's shared iCloud album,
-// added by hand 2026-12-23 at the front of each section.
+// added by hand 2026-12-23 at the front of each section. `hero` is
+// the page's top photo (cropped by `heroPosition`); `cover` is its tile in "More
+// projects". Basements keeps its 2018 top photo: the album has no basement photos
+// and the video frames are too soft at full width.
 
 export const PHOTOS = {
   "kitchens": [
@@ -25,7 +28,9 @@ export const PHOTOS = {
       "alt": "White kitchen with a custom range hood and an island that seats four",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "hero": true,
+      "heroPosition": "center 45%"
     },
     {
       "src": "/assets/photos/2022_kitchen-white-dark-island.jpg",
@@ -132,7 +137,6 @@ export const PHOTOS = {
       "alt": "White kitchen with a farmhouse sink under the windows",
       "w": 2000,
       "h": 1333,
-      "hero": true,
       "cover": true,
       "wide": true
     },
@@ -229,7 +233,9 @@ export const PHOTOS = {
       "src": "/assets/photos/2023_lockers-green-front.jpg",
       "alt": "Tall dark green lockers with doors and upper storage, built to the ceiling",
       "w": 1499,
-      "h": 2000
+      "h": 2000,
+      "hero": true,
+      "heroPosition": "center 10%"
     },
     {
       "src": "/assets/photos/2023_lockers-green-side.jpg",
@@ -242,7 +248,6 @@ export const PHOTOS = {
       "alt": "White mudroom lockers with a beadboard back, hooks and a tall storage cabinet",
       "w": 2000,
       "h": 1500,
-      "hero": true,
       "cover": true
     },
     {
@@ -381,7 +386,9 @@ export const PHOTOS = {
       "alt": "White built-ins with drawers and a TV on both sides of a stone fireplace",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "hero": true,
+      "heroPosition": "center 35%"
     },
     {
       "src": "/assets/photos/2023_bookcase-lights.jpg",
@@ -509,7 +516,6 @@ export const PHOTOS = {
       "alt": "White built-in bookshelves around a fireplace and TV",
       "w": 2000,
       "h": 1500,
-      "hero": true,
       "cover": true
     },
     {
@@ -585,7 +591,9 @@ export const PHOTOS = {
       "alt": "Black paneled accent wall around a white fireplace with a wood mantel",
       "w": 1121,
       "h": 791,
-      "wide": true
+      "wide": true,
+      "hero": true,
+      "heroPosition": "center 40%"
     },
     {
       "src": "/assets/photos/2024_wood-mantel.jpg",
@@ -692,7 +700,6 @@ export const PHOTOS = {
       "w": 2000,
       "h": 1333,
       "position": "center 40%",
-      "hero": true,
       "cover": true,
       "wide": true
     },
@@ -924,7 +931,9 @@ export const PHOTOS = {
       "alt": "Outdoor stairs with a white railing and gray treads",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "hero": true,
+      "heroPosition": "center 10%"
     },
     {
       "src": "/assets/photos/2010_12_img_0296.jpg",
@@ -958,7 +967,6 @@ export const PHOTOS = {
       "w": 2000,
       "h": 1500,
       "position": "center 60%",
-      "hero": true,
       "wide": true
     },
     {

@@ -60,7 +60,7 @@ const more = computed(() =>
       :alt="hero.alt"
       :width="hero.w"
       :height="hero.h"
-      :position="hero.position || 'center 50%'"
+      :position="hero.heroPosition || hero.position || 'center 50%'"
     >
       <p v-html="page.lede" />
       <template #actions>
