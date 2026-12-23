@@ -1,7 +1,7 @@
 <script setup>
 import { PROJECT_PAGES } from '~/content/projects';
 import { SITE, PROJECTS } from '~/utils/site';
-import { breadcrumbs, service, useSchema } from '~/utils/schema';
+import { breadcrumbs, service, useSchema, videoObject } from '~/utils/schema';
 
 definePageMeta({
   wide: true,
@@ -31,6 +31,7 @@ useSchema([
     image: hero.value.src,
   }),
   breadcrumbs([{ name: page.value.label, path: `/${page.value.slug}` }]),
+  ...page.value.videos.map(videoObject),
 ]);
 
 // The other five projects, as a scroller at the bottom of the page
@@ -97,6 +98,14 @@ const more = computed(() =>
     </PhotoGrid>
 
     <SectionRule />
+
+    <template v-if="page.videos.length">
+      <VideoRow eyebrow="Videos" :title="`${page.title} videos`" :videos="page.videos">
+        <p>Tap any video to see it larger.</p>
+      </VideoRow>
+
+      <SectionRule />
+    </template>
 
     <TownLinks><p>{{ page.area }}</p></TownLinks>
 

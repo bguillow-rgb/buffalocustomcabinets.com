@@ -5,6 +5,7 @@
 // Added 2026-12-22 for search: seoTitle, the towns in each description, and
 // each page's `area` line.
 import { PHOTOS } from './photos';
+import { VIDEOS } from './videos';
 
 export const PROJECT_PAGES = {
   kitchens: {
@@ -120,8 +121,9 @@ export const PROJECT_PAGES = {
   },
 };
 
-// Attach each page's photos
+// Attach each page's photos and videos
 for (const [slug, page] of Object.entries(PROJECT_PAGES)) {
   page.slug = slug;
   page.photos = PHOTOS[slug] || [];
+  page.videos = VIDEOS[slug] || [];
 }

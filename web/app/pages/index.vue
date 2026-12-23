@@ -2,9 +2,13 @@
 import { SITE, PROJECTS } from '~/utils/site';
 import { PROJECT_PAGES } from '~/content/projects';
 import { photo } from '~/content/photos';
+import { HOME_VIDEOS } from '~/content/videos';
+import { useSchema, videoObject } from '~/utils/schema';
 
 definePageMeta({ wide: true, hero: true });
 usePage({ seoTitle: 'Custom Cabinets in Buffalo, NY | Creative Woodworks', path: '' });
+
+useSchema(HOME_VIDEOS.map(videoObject));
 
 const url = useUrl();
 const hero = photo('home-hero');
@@ -101,6 +105,12 @@ const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment ce
         to your specifications.
       </p>
     </TileGallery>
+
+    <SectionRule />
+
+    <VideoRow eyebrow="Videos" title="See the work up close" :videos="HOME_VIDEOS">
+      <p>Short clips from my shop and from job sites. Tap any video to see it larger.</p>
+    </VideoRow>
 
     <SectionRule />
 

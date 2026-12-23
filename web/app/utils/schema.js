@@ -50,6 +50,19 @@ export const service = ({ name, path, description, serviceType, image, towns }) 
   areaServed: towns ? towns.map(place) : AREA_SERVED,
 });
 
+// v: an entry from content/videos.js
+export const videoObject = (v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: abs(v.poster),
+  contentUrl: abs(v.src),
+  uploadDate: v.uploaded,
+  duration: `PT${v.seconds}S`,
+  publisher: { '@id': BUSINESS_ID },
+});
+
 export const webPage = ({ type = 'WebPage', name, path, description, ...rest }) => ({
   '@context': 'https://schema.org',
   '@type': type,
