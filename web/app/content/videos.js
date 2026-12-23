@@ -69,7 +69,7 @@ const CLIPS = {
     "description": "A kitchen partway through installation with light green cabinets and drawers.",
     "w": 540,
     "h": 960,
-    "seconds": 6,
+    "seconds": 5,
     "uploaded": "2026-12-23T12:00:00-05:00"
   },
   "kitchen-with-seating": {
