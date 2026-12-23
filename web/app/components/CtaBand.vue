@@ -25,8 +25,8 @@ defineProps({
   title: { type: String, default: 'Consult, design, build.' },
   to: { type: String, default: '/contact' },
   linkText: { type: String, default: 'Request a design consultation' },
-  image: { type: String, default: '/assets/photos/2018_01_img_0582-1.jpg' },
-  position: { type: String, default: 'center 50%' },
+  image: { type: String, default: '/assets/photos/2023_bookcase-lights.jpg' },
+  position: { type: String, default: 'center 45%' },
 });
 
 import { SITE } from '~/utils/site';
