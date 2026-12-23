@@ -506,6 +506,8 @@ const crop = computed(() => {
   letter-spacing: 0;
   margin: 0 0 0.75rem;
   color: var(--accent);
+  // Keeps the small label readable where it lands on a bright part of a photo
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.85);
 }
 
 h1 {

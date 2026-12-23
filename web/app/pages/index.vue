@@ -1,7 +1,6 @@
 <script setup>
 import { SITE, PROJECTS } from '~/utils/site';
 import { PROJECT_PAGES } from '~/content/projects';
-import { photo } from '~/content/photos';
 import { HOME_VIDEOS } from '~/content/videos';
 import { useSchema, videoObject } from '~/utils/schema';
 
@@ -11,32 +10,47 @@ usePage({ seoTitle: 'Custom Cabinets in Buffalo, NY | Creative Woodworks', path:
 useSchema(HOME_VIDEOS.map(videoObject));
 
 const url = useUrl();
-const hero = photo('home-hero');
 
-// Hero carousel: the home photo, then each project page's own hero photo,
-// each labeled with and linking to its project
+// A photo from a project page's section of content/photos.js
+const pagePhoto = (slug, name) => PROJECT_PAGES[slug].photos.find((x) => x.src === `/assets/photos/${name}.jpg`);
+
+// Hero carousel: recent projects from Duse's album (2026-12-23), each labeled
+// with and linking to its project page.
+const slide = (slug, name, position) => ({ ...pagePhoto(slug, name), position, label: PROJECT_PAGES[slug].label, to: `/${slug}` });
 const slides = [
-  { ...hero, label: 'Kitchens', to: '/kitchens' },
-  ...PROJECTS.filter((p) => p.slug !== 'kitchens').map((p) => {
-    const page = PROJECT_PAGES[p.slug];
-    const h = page.photos.find((x) => x.hero) || page.photos[0];
-    return { ...h, position: h.position || 'center 50%', label: page.title, to: `/${p.slug}` };
-  }),
+  slide('kitchens', '2025_kitchen-wood-stone', 'center 40%'),
+  slide('built-ins', '2025_fireplace-built-ins', 'center 35%'),
+  slide('kitchens', '2022_kitchen-white-seating', 'center 45%'),
+  slide('mudroom-lockers', '2023_lockers-green-front', 'center 30%'),
+  slide('custom-trim', '2024_black-panel-fireplace', 'center 40%'),
+  slide('built-ins', '2023_desk-wall', 'center 45%'),
+  slide('kitchens', '2025_kitchen-wood-island', 'center 45%'),
 ];
+const hero = slides[0];
 
-// One tile per project page, in the old site's menu order
+// One tile per project page, in the old site's menu order. These covers are for
+// the home page only; the project pages keep their own. The basement and railing
+// photos are frames from Duse's videos (the album had no stills of either).
+const covers = {
+  kitchens: { ...pagePhoto('kitchens', '2022_kitchen-glass-uppers'), position: 'center 60%' },
+  'mudroom-lockers': { ...pagePhoto('mudroom-lockers', '2023_lockers-green-side'), position: 'center 30%' },
+  'built-ins': { ...pagePhoto('built-ins', '2025_arched-bookcase'), position: 'center 45%' },
+  'custom-trim': { ...pagePhoto('custom-trim', '2024_wood-mantel'), position: 'center 60%' },
+  basements: { src: '/assets/photos/2025_basement-bar.jpg', alt: 'Long basement bar with a stone top, glass shelves and wood cabinets' },
+  railings: { src: '/assets/photos/2022_stair-railing.jpg', alt: 'Staircase with wood treads, white balusters and a wood handrail' },
+};
 const projects = PROJECTS.map((p) => {
   const page = PROJECT_PAGES[p.slug];
-  const cover = page.photos.find((x) => x.cover) || page.photos.find((x) => x.hero) || page.photos[0];
+  const cover = covers[p.slug];
   return {
     to: `/${p.slug}`,
-    image: cover?.src,
-    alt: cover?.alt,
-    position: cover?.position,
+    image: cover.src,
+    alt: cover.alt,
+    position: cover.position,
     title: page.title,
     text: page.lede.replace(/<[^>]+>/g, ''),
   };
-}).filter((t) => t.image);
+});
 
 // The old home page's three feature cards
 const paths = [
@@ -70,7 +84,11 @@ const paths = [
   },
 ];
 
-const bento = ['bento-tall', 'bento-top', 'bento-bottom'].map(photo);
+const bento = [
+  { ...pagePhoto('kitchens', '2021_kitchen-black-island'), position: 'center 60%' },
+  pagePhoto('kitchens', '2022_kitchen-white-range'),
+  pagePhoto('kitchens', '2021_kitchen-gray-island'),
+];
 const services = ['Cabinets', 'Mudroom lockers', 'Wine racks', 'Entertainment centers', 'Fireplace mantels', 'Bookshelves', 'Railing systems'];
 </script>
 
