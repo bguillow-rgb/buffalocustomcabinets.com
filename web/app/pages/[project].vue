@@ -1,4 +1,5 @@
 <script setup>
+import { COVERS } from '~/content/photos';
 import { PROJECT_PAGES } from '~/content/projects';
 import { SITE, PROJECTS } from '~/utils/site';
 import { breadcrumbs, service, useSchema, videoObject } from '~/utils/schema';
@@ -38,16 +39,16 @@ useSchema([
 const more = computed(() =>
   PROJECTS.filter((p) => p.slug !== page.value.slug).map((p) => {
     const other = PROJECT_PAGES[p.slug];
-    const cover = other.photos.find((x) => x.cover) || other.photos.find((x) => x.hero) || other.photos[0];
+    const cover = COVERS[p.slug];
     return {
       to: `/${p.slug}`,
-      image: cover?.src,
-      alt: cover?.alt,
-      position: cover?.position,
+      image: cover.src,
+      alt: cover.alt,
+      position: cover.position,
       title: other.title,
       text: other.lede.replace(/<[^>]+>/g, ''),
     };
-  }).filter((t) => t.image),
+  }),
 );
 </script>
 

@@ -2,10 +2,10 @@
 // Wayback Machine (buffalocustomcabinets.com uploads, 2010-2018), auto-oriented,
 // capped at 2000px, EXIF stripped. Alt text written from looking at each photo.
 // Files named 2021_ to 2025_ with words are from Duse's shared iCloud album,
-// added by hand 2026-12-23 at the front of each section. `hero` is
-// the page's top photo (cropped by `heroPosition`); `cover` is its tile in "More
-// projects". Basements keeps its 2018 top photo: the album has no basement photos
-// and the video frames are too soft at full width.
+// added by hand 2026-12-23 at the front of each section. `hero` is the project
+// page's top photo; `heroPosition` is the crop wherever a photo runs full width at
+// the top of a page. Basements keeps its 2018 top photo: the album has no basement
+// photos and the video frames are too soft at full width.
 
 export const PHOTOS = {
   "kitchens": [
@@ -14,14 +14,16 @@ export const PHOTOS = {
       "alt": "Light wood kitchen cabinets with a stone backsplash and matching island",
       "w": 1660,
       "h": 1105,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 40%"
     },
     {
       "src": "/assets/photos/2025_kitchen-wood-island.jpg",
       "alt": "Wood kitchen island with a stone top under black pendant lights",
       "w": 1733,
       "h": 1154,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 45%"
     },
     {
       "src": "/assets/photos/2022_kitchen-white-seating.jpg",
@@ -61,14 +63,16 @@ export const PHOTOS = {
       "alt": "White kitchen with glass-front upper cabinets and undercabinet lights",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 22%"
     },
     {
       "src": "/assets/photos/2021_kitchen-gray-island.jpg",
       "alt": "Gray kitchen island with drawers and an overhanging stone top",
       "w": 2000,
       "h": 1334,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 60%"
     },
     {
       "src": "/assets/photos/2016_02_img_0929.jpg",
@@ -137,7 +141,6 @@ export const PHOTOS = {
       "alt": "White kitchen with a farmhouse sink under the windows",
       "w": 2000,
       "h": 1333,
-      "cover": true,
       "wide": true
     },
     {
@@ -247,8 +250,7 @@ export const PHOTOS = {
       "src": "/assets/photos/2016_02_img_1229.jpg",
       "alt": "White mudroom lockers with a beadboard back, hooks and a tall storage cabinet",
       "w": 2000,
-      "h": 1500,
-      "cover": true
+      "h": 1500
     },
     {
       "src": "/assets/photos/2016_02_img_1474-edit.jpg",
@@ -379,7 +381,8 @@ export const PHOTOS = {
       "alt": "White built-in desk with bookshelves on both sides and a stained wood top",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 45%"
     },
     {
       "src": "/assets/photos/2025_fireplace-built-ins.jpg",
@@ -402,7 +405,8 @@ export const PHOTOS = {
       "alt": "Green window seats with drawers on both sides of a brick fireplace",
       "w": 2000,
       "h": 1499,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 60%"
     },
     {
       "src": "/assets/photos/2023_window-bench-drawers.jpg",
@@ -423,7 +427,8 @@ export const PHOTOS = {
       "alt": "Wood built-in bookcase with three arched sections and cabinets below",
       "w": 1980,
       "h": 1580,
-      "wide": true
+      "wide": true,
+      "heroPosition": "center 45%"
     },
     {
       "src": "/assets/photos/2024_navy-vanity.jpg",
@@ -515,8 +520,7 @@ export const PHOTOS = {
       "src": "/assets/photos/2018_01_img_0582-1.jpg",
       "alt": "White built-in bookshelves around a fireplace and TV",
       "w": 2000,
-      "h": 1500,
-      "cover": true
+      "h": 1500
     },
     {
       "src": "/assets/photos/2018_01_img_1028-1.jpg",
@@ -700,7 +704,6 @@ export const PHOTOS = {
       "w": 2000,
       "h": 1333,
       "position": "center 40%",
-      "cover": true,
       "wide": true
     },
     {
@@ -777,7 +780,6 @@ export const PHOTOS = {
       "alt": "Basement bar with a granite top, wine fridge, pendant lights and a TV",
       "w": 2000,
       "h": 1333,
-      "cover": true,
       "wide": true
     },
     {
@@ -939,8 +941,7 @@ export const PHOTOS = {
       "src": "/assets/photos/2010_12_img_0296.jpg",
       "alt": "Grand staircase with a wood handrail and decorative wrought iron balusters",
       "w": 2000,
-      "h": 1328,
-      "cover": true
+      "h": 1328
     },
     {
       "src": "/assets/photos/2010_12_work_010.jpg",
@@ -1002,15 +1003,23 @@ export const PHOTOS = {
   ]
 };
 
+// A photo by file name, e.g. '2025_arched-bookcase'
+export const photoByFile = (file) =>
+  Object.values(PHOTOS).flat().find((p) => p.src === `/assets/photos/${file}.jpg`);
+
+// One tile per project, on the home page and under "More projects". The basement
+// and railing photos are frames from Duse's videos.
+export const COVERS = {
+  kitchens: { ...photoByFile('2022_kitchen-glass-uppers'), position: 'center 60%' },
+  'mudroom-lockers': { ...photoByFile('2023_lockers-green-side'), position: 'center 30%' },
+  'built-ins': { ...photoByFile('2025_arched-bookcase'), position: 'center 45%' },
+  'custom-trim': { ...photoByFile('2024_wood-mantel'), position: 'center 60%' },
+  basements: { src: '/assets/photos/2025_basement-bar.jpg', alt: 'Long basement bar with a stone top, glass shelves and wood cabinets' },
+  railings: { src: '/assets/photos/2022_stair-railing.jpg', alt: 'Staircase with wood treads, white balusters and a wood handrail' },
+};
+
 // Named photos used by the home and about pages
 export const NAMED = {
-  "about-hero": {
-    "src": "/assets/photos/2016_02_img_2082.jpg",
-    "alt": "Wall of dark stained built-in bookcases with cabinets below",
-    "w": 2000,
-    "h": 1500,
-    "wide": true
-  },
   "about-side": {
     "src": "/assets/photos/2016_03_cw-rs.jpg",
     "alt": "Raised panels being fitted on a job site",

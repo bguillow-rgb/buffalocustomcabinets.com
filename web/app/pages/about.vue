@@ -1,6 +1,6 @@
 <script setup>
 import { SITE } from '~/utils/site';
-import { photo } from '~/content/photos';
+import { photo, photoByFile } from '~/content/photos';
 import { OWNER_ID, breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
 definePageMeta({ wide: true, hero: true });
@@ -17,7 +17,7 @@ useSchema([
 ]);
 
 const url = useUrl();
-const hero = photo('about-hero');
+const hero = photoByFile('2023_desk-wall');
 const band = photo('about-band');
 const side = photo('about-side');
 </script>
@@ -31,7 +31,7 @@ const side = photo('about-side');
       :alt="hero.alt"
       :width="hero.w"
       :height="hero.h"
-      :position="hero.position"
+      :position="hero.heroPosition"
     >
       Over the past 25 years I have created many amazing pieces for <b>local
       sports celebrities</b>, well-known business owners and homeowners looking

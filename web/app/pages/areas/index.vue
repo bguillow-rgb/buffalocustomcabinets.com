@@ -30,7 +30,7 @@ useSchema([
   breadcrumbs([{ name: 'Where I work', path: '/areas' }]),
 ]);
 
-const hero = photoByFile('2018_01_img_0614');
+const hero = photoByFile('2025_kitchen-wood-island');
 const tiles = TOWN_PAGES.map((t) => {
   const p = photoByFile(t.hero);
   return { to: `/areas/${t.slug}`, image: p.src, alt: p.alt, title: t.label, text: t.card };
@@ -46,7 +46,7 @@ const tiles = TOWN_PAGES.map((t) => {
       :alt="hero.alt"
       :width="hero.w"
       :height="hero.h"
-      position="center 50%"
+      :position="hero.heroPosition"
       size="sm"
     >
       <p>I build custom kitchens, mudroom lockers, built-ins and trim for homes in Buffalo, the Southtowns and the rest of Western New York.</p>

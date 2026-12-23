@@ -1,5 +1,6 @@
 <script setup>
 import { SITE, PROJECTS } from '~/utils/site';
+import { COVERS } from '~/content/photos';
 import { PROJECT_PAGES } from '~/content/projects';
 import { HOME_VIDEOS } from '~/content/videos';
 import { useSchema, videoObject } from '~/utils/schema';
@@ -28,20 +29,9 @@ const slides = [
 ];
 const hero = slides[0];
 
-// One tile per project page, in the old site's menu order. These covers are for
-// the home page only; the project pages keep their own. The basement and railing
-// photos are frames from Duse's videos (the album had no stills of either).
-const covers = {
-  kitchens: { ...pagePhoto('kitchens', '2022_kitchen-glass-uppers'), position: 'center 60%' },
-  'mudroom-lockers': { ...pagePhoto('mudroom-lockers', '2023_lockers-green-side'), position: 'center 30%' },
-  'built-ins': { ...pagePhoto('built-ins', '2025_arched-bookcase'), position: 'center 45%' },
-  'custom-trim': { ...pagePhoto('custom-trim', '2024_wood-mantel'), position: 'center 60%' },
-  basements: { src: '/assets/photos/2025_basement-bar.jpg', alt: 'Long basement bar with a stone top, glass shelves and wood cabinets' },
-  railings: { src: '/assets/photos/2022_stair-railing.jpg', alt: 'Staircase with wood treads, white balusters and a wood handrail' },
-};
 const projects = PROJECTS.map((p) => {
   const page = PROJECT_PAGES[p.slug];
-  const cover = covers[p.slug];
+  const cover = COVERS[p.slug];
   return {
     to: `/${p.slug}`,
     image: cover.src,

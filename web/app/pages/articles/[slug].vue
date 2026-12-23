@@ -73,7 +73,7 @@ useHead({
       :alt="hero.alt"
       :width="hero.w"
       :height="hero.h"
-      position="center 50%"
+      :position="hero.heroPosition"
     >
       <p class="byline">
         {{ SITE.owner }}, {{ SITE.name }} &middot;

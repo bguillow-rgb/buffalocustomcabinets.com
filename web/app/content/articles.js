@@ -70,7 +70,7 @@ export const ARTICLES = [
     "seoTitle": "What to Think About Before Your Kitchen Remodel",
     "description": "A Western New York cabinetmaker on what to sort out before a kitchen remodel: how you use the room, layout versus refacing, storage, budget and living through the work.",
     "project": "kitchens",
-    "hero": "2018_01_img_0614",
+    "hero": "2025_kitchen-wood-island",
     "quick": "Start with how your family uses the kitchen today, what works and where you run out of room. From there decide whether you need a new layout or just new cabinet faces, set a budget you're comfortable with and plan how you'll cook while the work is going on. If the layout already works, refacing costs roughly half as much as a full remodel.",
     "end": "If you're planning a kitchen, call or text me at 716-570-4516.",
     "published": "2026-12-21"
@@ -135,7 +135,7 @@ export const ARTICLES = [
     "seoTitle": "Custom vs. Off-the-Shelf Cabinets: Why Custom Is Better",
     "description": "Custom cabinets are built to your room's exact measurements with the wood, finish and hardware you pick. A Western New York cabinetmaker on fit, materials and cost.",
     "project": "built-ins",
-    "hero": "2016_02_img_2082",
+    "hero": "2025_fireplace-built-ins",
     "quick": "Custom cabinets are built to your room's exact measurements, so they fill the space without filler strips, use the wood, finish and hardware you choose and fit the way your family uses the room. Off-the-shelf cabinets come in a set list of sizes and materials. Custom often costs less than people expect, because the budget goes into the choices you care about.",
     "end": "If you're weighing custom against stock for your project, call or text me at 716-570-4516 and I can walk you through the options.",
     "published": "2026-12-21"
@@ -206,7 +206,7 @@ export const ARTICLES = [
     "seoTitle": "Mudroom Lockers: Benefits and Design Considerations",
     "description": "Why mudroom lockers are worth it and what to plan before you build: how many lockers, open or closed, bench and boot storage, and materials that hold up to WNY winters.",
     "project": "mudroom-lockers",
-    "hero": "2016_02_img_1229",
+    "hero": "2023_lockers-green-front",
     "quick": "Mudroom lockers give everyone in the house a spot for coats, boots, bags and gloves, a bench to sit on while you pull your boots on and closed storage for what usually piles up by the door. Before you build, plan how many people need a locker, what each one has to hold through a Western New York winter and which materials will stand up to wet boots and backpacks.",
     "end": "If you're thinking about lockers for your entry, call or text me at 716-570-4516 and we can talk through what fits your space.",
     "published": "2026-12-21"

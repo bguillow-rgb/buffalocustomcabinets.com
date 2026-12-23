@@ -1,7 +1,6 @@
 <script setup>
 import { ARTICLES } from '~/content/articles';
 import { photoByFile, longDate } from '~/utils/articles';
-import { photo } from '~/content/photos';
 import { SITE } from '~/utils/site';
 import { breadcrumbs, useSchema, webPage } from '~/utils/schema';
 
@@ -32,7 +31,7 @@ useSchema([
   breadcrumbs([{ name: 'Articles', path: '/articles' }]),
 ]);
 
-const hero = photo('about-hero');
+const hero = photoByFile('2022_kitchen-glass-uppers');
 const cards = ARTICLES.map((a) => ({ ...a, img: photoByFile(a.hero) }));
 </script>
 
@@ -45,7 +44,7 @@ const cards = ARTICLES.map((a) => ({ ...a, img: photoByFile(a.hero) }));
       :alt="hero.alt"
       :width="hero.w"
       :height="hero.h"
-      position="center 50%"
+      :position="hero.heroPosition"
       size="sm"
     >
       <p>What to think about before a kitchen remodel, a set of mudroom lockers or any custom project in your home.</p>

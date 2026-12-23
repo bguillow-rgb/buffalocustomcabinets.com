@@ -17,7 +17,7 @@ export const TOWN_PAGES = [
       'Custom kitchens, cabinet refacing and mudroom lockers for homes in Hamburg, Blasdell and Lake View, NY. Free estimates: 716-570-4516.',
     lede: 'I remodel and reface kitchens, and I build and install mudroom lockers for homes in Hamburg, Blasdell and Lake View.',
     card: 'Kitchens, refacing and mudroom lockers, including Blasdell and Lake View.',
-    hero: '2018_01_img_0656',
+    hero: '2025_kitchen-wood-stone',
     sections: [
       {
         h: 'Should you remodel or reface your kitchen?',
@@ -50,7 +50,7 @@ export const TOWN_PAGES = [
       'Custom kitchens, cabinet refacing, mudroom lockers and built-ins for homes in Orchard Park, NY. Free estimates: 716-570-4516.',
     lede: 'I do kitchen remodels and refacing for homes in Orchard Park, and I build and install mudroom lockers and family room built-ins.',
     card: 'Kitchens, mudroom lockers and family room built-ins.',
-    hero: '2018_01_img_0618',
+    hero: '2022_kitchen-white-seating',
     sections: [
       {
         h: 'What does a kitchen from the 70s, 80s or 90s need?',
@@ -88,7 +88,7 @@ export const TOWN_PAGES = [
       'Kitchen cabinets, cabinet refacing, mudroom lockers and basement remodels for homes in West Seneca, NY. Free estimates: 716-570-4516.',
     lede: 'I build kitchen cabinets, reface existing kitchens, install mudroom lockers and remodel basements for homes in West Seneca.',
     card: 'Kitchen cabinets, refacing, mudroom lockers and basements.',
-    hero: '2018_01_img_2289',
+    hero: '2021_kitchen-gray-island',
     sections: [
       {
         h: 'How do you get more storage out of a small kitchen?',
@@ -126,7 +126,7 @@ export const TOWN_PAGES = [
       'Custom cabinets, kitchens, mudroom lockers and trim for older and newer homes in East Aurora, NY. Free estimates: 716-570-4516.',
     lede: 'I remodel kitchens and build custom cabinets, mudroom lockers and trim for homes in East Aurora. Everything is built to the room, which helps in an older house.',
     card: 'Custom cabinets, kitchens, mudroom lockers and trim.',
-    hero: '2016_02_img_2082',
+    hero: '2025_arched-bookcase',
     sections: [
       {
         h: 'Why do older houses need custom cabinets?',
@@ -164,7 +164,7 @@ export const TOWN_PAGES = [
       'Kitchen remodels, mudroom lockers and built-ins for homes and lake cottages in Derby, Angola and Evans, NY. Free estimates: 716-570-4516.',
     lede: 'I do kitchen remodels and refacing, and I build and install mudroom lockers and built-ins for homes and lake cottages in Derby, Angola and the rest of the Town of Evans.',
     card: 'Homes and lake cottages in the Town of Evans.',
-    hero: '2018_01_img_2293',
+    hero: '2023_fireplace-benches',
     sections: [
       {
         h: 'What does a lake cottage kitchen need?',
